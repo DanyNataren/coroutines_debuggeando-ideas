@@ -2,18 +2,14 @@ package org.example
 
 import kotlinx.coroutines.*
 
-suspend fun main() {
+fun main() {
     runBlocking {
-        println("Hello world runblocking")
+        operation(1, 2)
     }
-    withContext(Dispatchers.Default){
-        launch {
-            println("Hello world launch")
-        }
-    }
-    coroutineScope {
-        launch {
-            println("Hello world coroutineScope")
-        }
+}
+
+suspend fun operation(numA: Int, numB: Int) {
+    withContext(Dispatchers.Default) {
+        println("Result: ${numA + numB}")
     }
 }
