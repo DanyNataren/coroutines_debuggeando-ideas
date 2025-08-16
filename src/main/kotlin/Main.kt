@@ -2,14 +2,25 @@ package org.example
 
 import kotlinx.coroutines.*
 
+@OptIn(ExperimentalCoroutinesApi::class, DelicateCoroutinesApi::class)
 fun main() {
-    runBlocking {
-        operation(1, 2)
+    runBlocking(Dispatchers.Unconfined) {
+        println("Using Thread unconfined: ${Thread.currentThread().name}")
     }
-}
+    runBlocking(Dispatchers.Default) {
+        println("Using Thread default: ${Thread.currentThread().name}")
+    }
 
-suspend fun operation(numA: Int, numB: Int) {
-    withContext(Dispatchers.Default) {
-        println("Result: ${numA + numB}")
+    runBlocking(Dispatchers.IO) {
+        println("Using Thread IO: ${Thread.currentThread().name}")
+    }
+
+//    runBlocking(Dispatchers.Main) {
+//        println("Using Thread default: ${Thread.currentThread().name}")
+//    }
+
+    //Own thread
+    runBlocking(newSingleThreadContext("my-custom-thread")) {
+        println("Using Thread custom: ${Thread.currentThread().name}")
     }
 }
